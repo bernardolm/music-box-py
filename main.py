@@ -22,14 +22,14 @@ def get_config():
         "bar_empty_symbol": get_env("BAR_EMPTY_SYMBOL", "⣀"),
         "bar_filled_symbol": get_env("BAR_FILLED_SYMBOL", "⣿"),
         "bar_width": get_env("BAR_WIDTH", 20),
-        "debug": bool(get_env("DEBUG", False)),
+        "debug": str(get_env("DEBUG", "")).strip().lower() in ("1", "true", "yes", "on"),
         "github_gist_id": get_env("GH_GIST_ID"),
         "github_token": get_env("GH_TOKEN"),
         "header_decoration": get_env("HEADER_DECORATION", "-"),
         "lastfm_api_key": get_env("LASTFM_API_KEY"),
         "lastfm_api_url": get_env(
             "LASTFM_API_URL",
-            "http://ws.audioscrobbler.com/2.0/?method=user.gettopartists&format=json",
+            "https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&format=json",
         ),
         "lastfm_limit": get_env("LASTFM_LIMIT", 10),
         "lastfm_period": get_env("LASTFM_PERIOD", "7day"),
@@ -77,7 +77,7 @@ def get_top_artists() -> dict:
     if config["debug"]:
         print(f"downloading from url: {url}")
 
-    res = requests.get(url)
+    res = requests.get(url, timeout=30)
 
     if res.status_code != 200:
         raise Exception(f"{res.status_code} status code was returned from last.fm API")

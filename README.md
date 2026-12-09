@@ -21,7 +21,7 @@ You can create a local _.env_ file to help debug with these same envs.
 | `BAR_WIDTH` | no | variable | 20 |
 | `DEBUG` | no | variable | False |
 | `HEADER_DECORATION` | no | variable | - |
-| `LASTFM_API_URL` | no | variable | http://ws.audioscrobbler.com/2.0/?method=user.gettopartists&format=json |
+| `LASTFM_API_URL` | no | variable | https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&format=json |
 | `LASTFM_LIMIT` | no | variable | 10 |
 | `LASTFM_PERIOD` | no | variable | 7day |
 | `LINES_WIDTH` | no | variable | 51 |
