@@ -31,27 +31,20 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Update top artists
+    - name: Update top artists and tracks
       run: |
         python main.py
       env:
-        BAR_EMPTY_SYMBOL: ${{ vars.BAR_EMPTY_SYMBOL }}
-        BAR_FILLED_SYMBOL: ${{ vars.BAR_FILLED_SYMBOL }}
-        BAR_WIDTH: ${{ vars.BAR_WIDTH }}
         DEBUG: ${{ vars.DEBUG }}
-        GH_GIST_ID: ${{ vars.GH_GIST_ID }}
+        GH_GIST_ID_ARTISTS: ${{ vars.GH_GIST_ID_ARTISTS }}
+        GH_GIST_ID_TRACKS: ${{ vars.GH_GIST_ID_TRACKS }}
         GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        HEADER_DECORATION: ${{ vars.HEADER_DECORATION }}
-        LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-        LASTFM_API_URL: ${{ vars.LASTFM_API_URL }}
-        LASTFM_LIMIT: ${{ vars.LASTFM_LIMIT }}
-        LASTFM_PERIOD: ${{ vars.LASTFM_PERIOD }}
-        LASTFM_USERNAME: ${{ vars.LASTFM_USERNAME }}
         LINES_WIDTH: ${{ vars.LINES_WIDTH }}
-        PLAYS_PREFIX: ${{ vars.PLAYS_PREFIX }}
-        PLAYS_SUFIX: ${{ vars.PLAYS_SUFIX }}
-        PLAYS_WIDTH: ${{ vars.PLAYS_WIDTH }}
-        SPACES_WIDTH: ${{ vars.SPACES_WIDTH }}
+        SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+        SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        SPOTIFY_LIMIT: ${{ vars.SPOTIFY_LIMIT }}
+        SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        SPOTIFY_TIME_RANGE: ${{ vars.SPOTIFY_TIME_RANGE }}
     - name: Keep scheduled workflow enabled
       if: github.event_name == 'schedule'
       env:
